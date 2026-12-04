@@ -1,0 +1,5 @@
+# SOLO para probar en tu equipo sin túnel: publica el sitio en un puerto alto y poco común, únicamente en localhost.
+# Uso:  docker compose -p portfolio -f docker-compose.prod.yml -f docker-compose.prod.local.yml up -d --build
+services:
+  web:
+    ports: ["${LOCAL_BIND:-127.0.0.1}:18080:8080"]

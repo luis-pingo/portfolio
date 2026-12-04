@@ -1,0 +1,63 @@
+---
+import { site, u } from '../data/site';
+import Logo from '../components/Logo.astro';
+import Seo from '../components/Seo.astro';
+import { servicios } from '../data/services';
+import '../styles/global.css';
+const { title = site.name, description = site.description, ld = null } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-96.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={u('/apple-touch-icon.png')} />
+    <Seo title={title} description={description} ld={ld} />
+    <script is:inline>if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);try{if(sessionStorage.getItem('veil-next')){document.documentElement.classList.add('veil-in');sessionStorage.removeItem('veil-next')}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="veil" data-veil aria-hidden="true">
+      <svg class="veil__mark" viewBox="0 0 48 48"><path d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z" /><path d="M15 13V33H25" /><path d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28" /></svg>
+    </div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label text-mono"></span></span><span class="cursor__dot"></span></div>
+    <div class="progress" data-progress></div>
+    <header class="site-header" data-header="hero">
+      <a class="brand" href={u('/')} aria-label={site.name}><Logo /></a>
+      <div class="head-right">
+        <nav class="text-mono">{site.nav.map(([l, h]) => <a href={h} class={h !== u('/') && Astro.url.pathname.startsWith(h) ? 'is-active' : ''}>{l}</a>)}</nav>
+        <span class="head-clock text-mono"><span class="pulse" data-pulse></span>{site.location} <span data-clock data-tz={site.timezone}>--:--</span></span>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob-nav" data-nav-toggle><i></i><i></i><i></i></button>
+      </div>
+    </header>
+    <div class="nav-drawer" id="mob-nav" data-nav-drawer aria-hidden="true">
+      <nav class="nav-drawer__links" aria-label="Menú móvil">
+        {[...site.nav, ['Servicios', u('/servicios/')]].map(([l, h], i) => (
+          <a href={h} class={h !== u('/') && Astro.url.pathname.startsWith(h) ? 'is-active' : ''} style={`--i:${i}`}><span class="text-mono">{String(i + 1).padStart(2, '0')}</span><b>{l}</b></a>
+        ))}
+      </nav>
+      <div class="nav-drawer__foot text-mono">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.links.map(([l, h]) => <a href={h} target="_blank" rel="noopener noreferrer">{l}</a>)}
+      </div>
+    </div>
+    <div id="smooth-wrapper"><div id="smooth-content">
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div class="foot-logo"><Logo size="lg" /></div>
+        <div class="foot-mail"><p class="text-mono">Contacto</p><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <ul class="foot-links text-mono">{site.links.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener noreferrer">{l}.</a></li>)}</ul>
+        <ul class="foot-links foot-links--sv text-mono" aria-label="Servicios">{servicios.map((s) => <li><a href={u(`/servicios/${s.slug}/`)}>{s.corto}.</a></li>)}</ul>
+      </div>
+      <div class="foot-base text-mono"><span>© {new Date().getFullYear()} {site.fullName}</span><span>{site.role}</span><a href="#" data-to-top>Volver arriba ↑</a></div>
+    </footer>
+    </div></div>
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

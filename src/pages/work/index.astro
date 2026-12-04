@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mock from '../../components/Mock.astro';
+import Shop from '../../components/Shop.astro';
+import { site, u } from '../../data/site';
+const list = site.projects.filter((p: any) => p.case);
+// Cada trabajo pertenece a una misión (tipo de trabajo): son los filtros de la calle.
+const catOf = (slug: string) => site.missions.find((m: any) => m.projects.includes(slug))?.key ?? 'otros';
+const cats = site.missions.filter((m: any) => m.projects.some((s: string) => list.some((p: any) => p.slug === s)));
+const thumbs = list.slice(0, 6);
+---
+<Base title={`Trabajos: ERP Odoo, páginas web e inventarios TI | ${site.name}`} description="Trabajos reales de Luis Pingo: ERP con Odoo a medida para minería, sitio web corporativo, inventario de activos TI, generador de oficios y una app móvil para un negocio.">
+  <!-- 01 · Hero dividido: mosaico de trabajos / terminal con la lista -->
+  <section class="cs-hero" data-chapter="1" data-header="hero">
+    <div class="cs-l">
+      <h1 class="cs-h cs-h--l">Todos los negocios</h1>
+      <div class="cs-win">
+        <div class="cs-win__bar"><i></i><i></i><i></i><span class="text-mono">LUIS PINGO / TRABAJOS</span></div>
+        <div class="wk-mosaic">
+          {thumbs.map((p: any, i: number) => (
+            <div>{p.phone ? <img class="wk-mosaic__ph" src={p.img} alt={p.title} /> : p.img ? <img src={p.img} alt={p.title} /> : <Mock v={i} label={p.title} />}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="cs-r">
+      <h1 class="cs-h cs-h--r">en la <b>calle.</b></h1>
+      <div class="cs-term">
+        <p class="m">$ ls /trabajos</p>
+        {list.map((p: any) => <p>{p.slug}</p>)}
+        <i class="blink caret"></i>
+      </div>
+    </div>
+    <div class="cs-pill vs"><span class="vs__l">Front</span><span class="vs__hex">{list.length}</span><span class="vs__r">Back</span></div>
+    <a class="pill pill--red cs-hint" href="#wk-calle">Desliza hacia abajo <span class="drop">↓</span></a>
+  </section>
+
+  <!-- 02 · Los negocios, con filtros -->
+  <section class="wk" id="wk-calle" data-chapter="1" data-header="light">
+    <header class="wk__head">
+      <p class="eyebrow text-mono"><b>02</b> Los negocios</p>
+      <h2 class="title" data-reveal>Entra a <em>cualquiera.</em></h2>
+    </header>
+    <div class="wk__bar" role="group" aria-label="Filtrar por tipo de trabajo">
+      <div class="wk__chips">
+        <button type="button" class="chip is-on" data-filter="all">Todos</button>
+        {cats.map((m: any) => <button type="button" class="chip" data-filter={m.key}>{m.title}</button>)}
+      </div>
+      <span class="wk__count text-mono"><b data-wk-count>{list.length}</b> mostrados</span>
+    </div>
+    <div class="wk__grid" data-wk-grid>
+      {list.map((p: any, i: number) => (
+        <div class="wk__cell" data-cat={catOf(p.slug)}><Shop p={p} i={site.projects.indexOf(p)} /></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 · Cierre -->
+  <section class="cs-next" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono">¿Tu negocio sigue?</p>
+    <a class="cs-next__t" href={u('/contact')}>Tu negocio, <em>el siguiente.</em> →</a>
+    <a class="pill pill--red" href={u('/contact')}>Empezar un proyecto</a>
+  </section>
+</Base>

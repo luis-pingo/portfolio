@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports: ["4321:4321"]
+    depends_on: [api]
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./astro.config.mjs:/app/astro.config.mjs
+  # Servicio del formulario de contacto: sin puertos publicados (solo lo ve el sitio por la red interna)
+  api:
+    build: ./api
+    env_file:
+      - path: .env.api
+        required: false
+    environment:
+      ALLOWED_ORIGINS: "http://localhost:4321,http://127.0.0.1:4321,http://host.docker.internal:4321"
+      TRUST_PROXY: "1"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

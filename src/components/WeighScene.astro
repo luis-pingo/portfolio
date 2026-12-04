@@ -1,0 +1,61 @@
+---
+// Escena ilustrativa de la balanza: camión sobre la báscula, tablero LED con el peso y PC que captura el lote.
+// Se anima desde main.ts (weighScene). Los pesos son valores de ejemplo.
+---
+<div class="weigh" data-weigh>
+  <svg viewBox="0 0 1000 440" role="img" aria-label="Simulación: un camión se pesa en la balanza, el peso aparece en el tablero LED y se captura en el ERP">
+    <!-- suelo y calzada -->
+    <rect x="0" y="372" width="1000" height="68" fill="#171c24" />
+    <rect x="0" y="372" width="1000" height="3" fill="#2b3341" />
+    <g fill="#ffb547" opacity=".55">{Array.from({ length: 12 }).map((_, i) => <rect x={20 + i * 85} y="412" width="46" height="4" rx="2" />)}</g>
+
+    <!-- báscula -->
+    <rect x="325" y="352" width="350" height="22" rx="3" fill="#2b3341" />
+    <g fill="#ffb547" opacity=".8">{Array.from({ length: 9 }).map((_, i) => <path d={`M${335 + i * 38} 352 l14 0 l-8 8 l-14 0 z`} />)}</g>
+    <rect x="325" y="374" width="350" height="8" fill="#0f1217" />
+
+    <!-- cables -->
+    <path class="weigh__cable" d="M500 382 V402 H150 V352 M500 402 H855 V372" fill="none" stroke="#3d4658" stroke-width="3" />
+    <path class="weigh__flow" d="M500 382 V402 H150 V352 M500 402 H855 V372" fill="none" stroke="#ffb547" stroke-width="3" stroke-dasharray="4 26" stroke-linecap="round" />
+
+    <!-- camión (se anima con GSAP) -->
+    <g transform="translate(515 0)">
+      <g data-w="truck">
+        <rect x="-175" y="262" width="236" height="84" rx="6" fill="#ea1d0f" />
+        <path d="M-165 262 q20 -30 60 -22 q22 -18 52 -4 q40 -10 60 26 z" fill="#3a3f49" />
+        <rect x="-175" y="262" width="236" height="6" fill="#b3160a" />
+        <path d="M66 296 h46 l30 28 v22 h-76 z" fill="#f4f1ea" />
+        <path d="M76 304 h30 l18 18 h-48 z" fill="#8fb4c9" />
+        <rect x="66" y="344" width="80" height="6" fill="#16130f" />
+        <g fill="#0f1217"><circle cx="-125" cy="350" r="19" /><circle cx="-45" cy="350" r="19" /><circle cx="100" cy="350" r="19" /></g>
+        <g fill="#8d96a6"><circle cx="-125" cy="350" r="7" /><circle cx="-45" cy="350" r="7" /><circle cx="100" cy="350" r="7" /></g>
+      </g>
+    </g>
+
+    <!-- tablero LED -->
+    <rect x="851" y="196" width="8" height="176" fill="#2b3341" />
+    <rect x="735" y="56" width="240" height="142" rx="10" fill="#060606" stroke="#2b3341" stroke-width="3" />
+    <circle data-w="idle" cx="855" cy="118" r="8" fill="#2a2a2a" />
+    <g data-w="led" opacity="0">
+      <text data-w="ledv" x="838" y="130" text-anchor="middle" class="weigh__led">00 000</text>
+      <text x="950" y="130" text-anchor="middle" class="weigh__unit">kg</text>
+    </g>
+    <text x="855" y="184" text-anchor="middle" class="weigh__cap">BALANZA DIGITAL · METTLER TOLEDO</text>
+
+    <!-- PC -->
+    <rect x="40" y="186" width="220" height="150" rx="8" fill="#0d1016" stroke="#3d4658" stroke-width="3" />
+    <rect x="50" y="196" width="200" height="124" rx="3" fill="#f4f1ea" />
+    <rect x="50" y="196" width="200" height="20" rx="3" fill="#4e7d38" />
+    <text x="60" y="210" class="weigh__pc weigh__pc--w">Balanza</text>
+    <text x="62" y="238" class="weigh__pc">Peso actual</text>
+    <text data-w="pcv" x="62" y="260" class="weigh__pc weigh__pc--big">— kg</text>
+    <g data-w="btn">
+      <rect data-w="btnr" x="62" y="270" width="104" height="24" rx="5" fill="#ffb547" />
+      <text x="114" y="286" text-anchor="middle" class="weigh__pc weigh__pc--b">Capturar peso</text>
+    </g>
+    <text data-w="pcok" x="176" y="286" class="weigh__pc weigh__pc--ok" opacity="0">✓ Capturado</text>
+    <text data-w="pclot" x="62" y="312" class="weigh__pc weigh__pc--lot" opacity="0">Lote registrado</text>
+    <rect x="140" y="336" width="20" height="14" fill="#2b3341" />
+    <rect x="105" y="350" width="90" height="6" rx="3" fill="#3d4658" />
+  </svg>
+</div>

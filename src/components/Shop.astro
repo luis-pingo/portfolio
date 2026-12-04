@@ -1,0 +1,16 @@
+---
+// Tienda de la calle (misma que en el inicio) para reutilizarla en la lista de trabajos.
+import Mock from './Mock.astro';
+import Phone from './Phone.astro';
+import { u } from '../data/site';
+const { p, i = 0 } = Astro.props;
+const scallops = Array.from({ length: 10 });
+---
+<a class={`shop shop--${p.theme}`} href={u(`/work/${p.slug}`)} data-card>
+  <div class="shop__top"><i></i><i></i><i></i></div>
+  <div class="shop__sign"><span class="text-mono">{String(i + 1).padStart(2, '0')}</span><b class={p.title.length > 16 ? 'is-long' : ''}>{p.title}</b></div>
+  <div class="shop__awning">{scallops.map((_, k) => <i class={k % 2 ? 'is-b' : 'is-a'}></i>)}</div>
+  <div class="shop__window">{p.phone ? <div class="win-phones"><Phone img={p.img2 ?? p.img} alt={p.title} pw={78} /><Phone img={p.img} alt={p.title} pw={86} /></div> : <Mock v={i} img={p.img} label={p.title} fit={p.fit} bg={p.bg} />}</div>
+  <div class="shop__door"><i></i></div>
+  <p class="shop__meta text-mono">{p.tag}{p.year ? ` · ${p.year}` : ''}</p>
+</a>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import FrontScene from '../components/FrontScene.astro';
+import { site } from '../data/site';
+const wa = site.links.find(([l]: string[]) => l === 'WhatsApp');
+const digits = (wa?.[1] ?? '').replace(/\D/g, '');
+const phone = digits ? `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}` : '';
+const others = site.links.filter(([l]: string[]) => l !== 'WhatsApp');
+---
+<Base title={`Contacto y cotización | ${site.name}`} description="Cotiza tu proyecto con Luis Pingo: páginas web, ERP Odoo a medida o inventario de activos TI. Cuéntale qué estás construyendo y el mensaje llega directo a su correo.">
+  <!-- 01 · Hero dividido -->
+  <section class="cs-hero cs-hero--ct" data-chapter="1" data-header="hero">
+    <div class="cs-l">
+      <h1 class="cs-h cs-h--l">Construyamos</h1>
+      <div class="ct-scene" aria-hidden="true"><FrontScene /></div>
+    </div>
+    <div class="cs-r">
+      <h1 class="cs-h cs-h--r">todo el <b>proyecto.</b></h1>
+      <div class="cs-term">
+        <p class="m">$ whoami</p>
+        <p>{site.name} — Ingeniero de sistemas</p>
+        <p class="m">$ cat estado</p>
+        <p><span class="a">Disponible para trabajar</span></p>
+        <p class="m">$ cat base</p>
+        <p>{site.location}</p>
+        <i class="blink caret"></i>
+      </div>
+    </div>
+    <div class="cs-pill vs"><span class="vs__l">Front</span><span class="vs__hex">+</span><span class="vs__r">Back</span></div>
+    <a class="pill pill--red cs-hint" href="#ct-mision">Desliza hacia abajo <span class="drop">↓</span></a>
+  </section>
+
+  <!-- 02 · Elige tu misión -->
+  <section class="ct-mis" id="ct-mision" data-night data-chapter="1" data-header="night">
+    <header class="ct-mis__head">
+      <p class="eyebrow text-mono"><b class="amber">02</b> Misión</p>
+      <h2 class="title" data-reveal>Elige tu <em class="amber">misión.</em></h2>
+      <p class="lead">Elige la más cercana: escribe la primera línea de tu mensaje.</p>
+    </header>
+    <div class="ct-mis__grid" data-ct-missions>
+      {site.missions.map((m: any, i: number) => (
+        <button type="button" class="ct-card" data-mission={m.key} data-title={m.title} data-reveal>
+          <span class="ct-card__top"><i class="ct-hex text-mono">{String(i + 1).padStart(2, '0')}</i><span class="text-mono ct-card__sel">Elegir</span></span>
+          <b class="ct-card__t">{m.title}</b>
+          <span class="ct-card__x">{m.text}</span>
+          <span class="ct-card__l text-mono">Herramientas</span>
+          <span class="ct-card__chips">{m.chips.map((c: string) => <i class="text-mono">{c}</i>)}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 · Mensaje -->
+  <section class="ct-msg" id="ct-form" data-chapter="1" data-header="light">
+    <div class="ct-msg__l">
+      <p class="eyebrow text-mono"><b>03</b> Mensaje</p>
+      <h2 class="ct-msg__t" data-reveal>Cuéntame<br/>qué estás<br/><em>construyendo.</em></h2>
+      <form class="ct-form" data-ct-form data-to={site.email} novalidate>
+        <label><span>¿Por qué no empezamos por tu nombre?</span><input name="nombre" type="text" placeholder="Escribe tu nombre" autocomplete="name" /></label>
+        <label><span>Luego, tu correo.</span><input name="correo" type="email" placeholder="Escribe tu correo" autocomplete="email" /></label>
+        <label><span>Y por último, tu mensaje.</span><textarea name="mensaje" rows="4" placeholder="Escribe tu mensaje"></textarea></label>
+        <div class="ct-hp" aria-hidden="true"><label>No rellenar este campo<input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="ct-form__foot">
+          <button class="pill pill--red" type="submit">Enviar mensaje <span aria-hidden="true">›</span></button>
+          <p class="text-mono ct-form__note" data-ct-note>Solo se usa para responderte.</p>
+        </div>
+      </form>
+    </div>
+    <div class="ct-msg__r">
+      <div class="cs-term ct-term" data-live-terminal>
+        <p class="m"># Cuéntame qué estás construyendo. Algunas cosas que ayudan:</p>
+        <p class="m"># 1. Cuéntame de tu empresa o negocio.</p>
+        <p class="m"># 2. ¿En qué rol me ves?</p>
+        <p class="m"># 3. ¿Necesitas que trabaje en sitio o a distancia?</p>
+        <p class="ct-term__gap"></p>
+        <p>$ curl -X POST /contacto \</p>
+        <p class="ind">-F nombre="<span data-live="nombre"></span>" \</p>
+        <p class="ind">-F correo="<span data-live="correo"></span>" \</p>
+        <p class="ind">-F mensaje="<span data-live="mensaje"></span>"<i class="blink caret"></i></p>
+      </div>
+      <dl class="ct-info text-mono">
+        <div><dt>Correo directo</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={wa?.[1]} target="_blank" rel="noopener noreferrer">{phone}</a></dd></div>
+        <div><dt>Ubicación</dt><dd>{site.location}</dd></div>
+        <div><dt>En otros sitios</dt><dd>{others.map(([l, h]: string[]) => <a href={h} target="_blank" rel="noopener noreferrer">{l}</a>)}</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

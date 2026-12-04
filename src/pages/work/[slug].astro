@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mock from '../../components/Mock.astro';
+import Phone from '../../components/Phone.astro';
+import WeighScene from '../../components/WeighScene.astro';
+import FlowScene from '../../components/FlowScene.astro';
+import StoryScene from '../../components/StoryScene.astro';
+import DocsScene from '../../components/DocsScene.astro';
+import PurchaseScene from '../../components/PurchaseScene.astro';
+import { site, u } from '../../data/site';
+
+export function getStaticPaths() {
+  const list = site.projects.filter((p: any) => p.case);
+  return list.map((p: any, i: number) => ({
+    params: { slug: p.slug },
+    props: { p, next: list[(i + 1) % list.length], n: site.projects.indexOf(p) + 1 },
+  }));
+}
+const { p, next, n } = Astro.props as any;
+const c = p.case;
+const total = c.modules.reduce((a: number, m: any) => a + m[1].length, 0);
+const maxItems = Math.max(...c.modules.map((m: any) => m[1].length));
+---
+<Base title={`${p.title} — ${c.kicker} | ${site.name}`} description={`${c.statement} ${c.decision[0]}`.slice(0, 158)}>
+  <!-- 01 · Hero dividido: Front (captura) / Back (stack) -->
+  <section class="cs-hero" data-chapter="1" data-header="hero">
+    <div class="cs-l">
+      <h1 class="cs-h cs-h--l">{p.title}</h1>
+      {p.phone ? (
+        <div class="cs-phones" data-tilt>
+          <div class="cs-phones__float">
+            <div class="cs-phones__rig" data-tilt-t data-base-y="-14" data-base-x="4">
+              <div class="cs-phones__a"><Phone img={p.img2 ?? p.img} alt={p.title} pw={170} /></div>
+              <div class="cs-phones__b"><Phone img={p.img} alt={p.title} pw={190} /></div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="cs-win">
+          <div class="cs-win__bar"><i></i><i></i><i></i><span class="text-mono">{c.label}</span></div>
+          {p.img ? <img src={p.img} alt={p.title} /> : <div class="cs-ph"><Mock v={n} label={p.title} /></div>}
+        </div>
+      )}
+    </div>
+    <div class="cs-r">
+      <h1 class="cs-h cs-h--r">{c.kicker}, <b>{p.year}</b></h1>
+      <div class="cs-term">
+        <p class="m">$ cat stack.txt</p>
+        {c.stack.map((s: string) => <p>{s}</p>)}
+        <p class="m">$ stats --short</p>
+        {c.stats.map(([v, l]: string[]) => <p><b class="a">{v}</b> {l}</p>)}
+        <i class="blink caret"></i>
+      </div>
+      {p.links?.length ? (
+        <div class="cs-links">
+          {p.links.map(([label, href]: [string, string], i: number) => (
+            <a class={i === 0 ? 'pill pill--red' : 'pill'} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+          ))}
+        </div>
+      ) : null}
+    </div>
+    <div class="cs-pill vs"><span class="vs__l">Front</span><span class="vs__hex">{String(n).padStart(2, '0')}</span><span class="vs__r">Back</span></div>
+    <a class="pill pill--red cs-hint" href="#cs-shot">Desliza hacia abajo <span class="drop">↓</span></a>
+  </section>
+
+  <!-- 02 · Captura a todo ancho con parallax -->
+  <section class="cs-sec" id="cs-shot" data-chapter="1" data-header="light">
+    {p.phone ? (
+      <div class="cs-screens">
+        <p class="eyebrow text-mono cs-screens__t" data-reveal>Pantallas</p>
+        <div class="cs-screens__row" data-tilt>
+          {[p.img, p.img2].filter(Boolean).map((src: string, i: number) => (
+            <figure data-tilt-t data-base-y="0" data-base-x="0">
+              <div class="cs-screens__ph" data-screen={i}><Phone img={src} alt={`${p.title} · ${(p.shotLabels ?? [])[i] ?? ''}`} pw={250} /></div>
+              {(p.shotLabels ?? [])[i] ? <figcaption class="text-mono">{p.shotLabels[i]}</figcaption> : null}
+            </figure>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="cs-frame" data-reveal>
+        <div class="cs-frame__bar"><i></i><i></i><i></i><span class="text-mono">{c.label}</span></div>
+        <div class="cs-frame__view">{p.img ? <img src={p.img} alt={p.title} /> : <div class="cs-ph"><Mock v={n} label={p.title} /></div>}</div>
+      </div>
+    )}
+  </section>
+
+  <!-- 03 · Decisión técnica -->
+  <section class="cs-two" data-chapter="1" data-header="light">
+    <h2 class="cs-title" data-reveal>{c.decisionTitle}</h2>
+    <div data-reveal>{c.decision.map((t: string) => <p>{t}</p>)}</div>
+  </section>
+
+  <!-- 04 · Frase + segunda captura -->
+  <section class="cs-state" data-chapter="1" data-header="light">
+    <span class="cs-hex" data-reveal></span>
+    <h2 data-reveal>{c.statement}</h2>
+    {p.scene === 'compras' ? (
+      <div class="cs-po" data-reveal>
+        <p class="eyebrow text-mono cs-po__t">De la necesidad a la orden emitida</p>
+        <PurchaseScene />
+        <p class="cs-po__note">Simulación ilustrativa · productos, proveedor y montos de ejemplo</p>
+      </div>
+    ) : null}
+    {p.scene === 'oficios' ? (
+      <div class="cs-docs" data-reveal>
+        <p class="eyebrow text-mono cs-docs__t">Del documento de fondo al oficio</p>
+        <DocsScene />
+        <p class="cs-docs__note">Simulación ilustrativa · expedientes y datos de ejemplo</p>
+      </div>
+    ) : null}
+    {p.scene === 'balanza' ? (
+      <div class="cs-weigh" data-reveal>
+        <p class="eyebrow text-mono cs-weigh__t">Balanza conectada · del camión al lote</p>
+        <WeighScene />
+        <p class="cs-weigh__note">Simulación ilustrativa · los pesos son de ejemplo</p>
+      </div>
+    ) : null}
+    {p.scene === 'balanza' ? (
+      <div class="cs-flow" data-reveal>
+        <p class="eyebrow text-mono cs-flow__t">Del ticket al pago · todo conectado</p>
+        <FlowScene />
+        <p class="cs-flow__note">Flujo ilustrativo · valores de ejemplo, sin datos de lotes reales</p>
+      </div>
+    ) : null}
+    {p.scene === 'balanza' ? (
+      <div class="cs-story" data-reveal>
+        <p class="eyebrow text-mono cs-story__t">Pruebas, liquidación y pago</p>
+        <StoryScene />
+        <p class="cs-story__note">Simulación ilustrativa · personas y valores de ejemplo</p>
+      </div>
+    ) : null}
+    {p.devices ? (
+      <div class="cs-devices" data-tilt>
+        <div class={`cs-devices__rig${p.devices.phone2 ? ' cs-devices__rig--duo' : ''}`} data-tilt-t data-base-y="-10" data-base-x="3">
+          <div class="cs-devices__desk"><div class="dev-desk"><img src={p.devices.desktop} alt={`${p.title} · escritorio`} loading="lazy" style={`aspect-ratio:${p.devices.desktopAr ?? '3782/1840'}`} /></div></div>
+          {p.devices.tablet ? <div class="cs-devices__tab"><Phone variant="tablet" ar={p.devices.tabletAr ?? '1278/1716'} img={p.devices.tablet} alt={`${p.title} · tablet`} pw={250} /></div> : null}
+          {p.devices.phone2 ? <div class="cs-devices__phone2"><Phone img={p.devices.phone2} ar={p.devices.phone2Ar ?? '787/1716'} alt={`${p.title} · celular`} pw={136} /></div> : null}
+          <div class="cs-devices__phone"><Phone img={p.devices.phone} ar={p.devices.phoneAr ?? '787/1716'} alt={`${p.title} · celular`} pw={118} /></div>
+        </div>
+        <p class="text-mono cs-devices__cap">{['Escritorio', p.devices.tablet ? 'Tablet' : null, 'Celular'].filter(Boolean).join(' · ')}</p>
+      </div>
+    ) : null}
+    {!p.phone ? (
+      <div class="cs-frame cs-frame--wide" data-reveal>
+        <div class="cs-frame__bar"><i></i><i></i><i></i><span class="text-mono">{p.title}</span></div>
+        <div class="cs-frame__view">{(p.img2 ?? p.img) ? <img src={p.img2 ?? p.img} alt={p.title} /> : <div class="cs-ph"><Mock v={n + 1} label={p.title} /></div>}</div>
+      </div>
+    ) : null}
+  </section>
+
+  <!-- 05 · Funciones por módulo -->
+  <section class="cs-feat" data-night data-chapter="1" data-header="night">
+    <div class="cs-feat__top">
+      <b data-countup>{total}</b><span>funciones</span><span class="text-mono">{c.modules.length} módulos</span>
+    </div>
+    <div class="cs-grid">
+      {c.modules.map(([t, items]: [string, string[]], i: number) => (
+        <article class="cs-card" data-reveal>
+          <p class="text-mono"><span class="amber">{String(i + 1).padStart(2, '0')}</span><span>{items.length} funciones</span></p>
+          <h3>{t}</h3>
+          <div class="cs-bar"><i style={`--p:${items.length / maxItems}`}></i></div>
+          <ul>{items.map((li) => <li>{li}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 06 · Siguiente -->
+  <section class="cs-next" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono">Siguiente proyecto</p>
+    <a class="cs-next__t" href={u(`/work/${next.slug}`)}>{next.title} →</a>
+    <a class="pill pill--red" href={u('/#the-street')}>Ver todos los trabajos</a>
+  </section>
+</Base>

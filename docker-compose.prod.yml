@@ -1,0 +1,37 @@
+# Producción:  docker compose -p portfolio -f docker-compose.prod.yml up -d --build   (usa siempre -p portfolio: aísla nombres y redes)
+# Con túnel de Cloudflare:  ... --profile tunnel up -d --build   (requiere TUNNEL_TOKEN en el entorno)
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+      args:
+        SITE_URL: "${SITE_ORIGIN:-https://tudominio.com}"
+    depends_on: [api]
+    # SIN puertos publicados en el equipo: no choca con nada (p. ej. el inventario TI). El túnel llega por la red interna de Docker.
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  api:
+    build: ./api
+    env_file:
+      - path: .env.api
+        required: false
+    environment:
+      ALLOWED_ORIGINS: "${SITE_ORIGIN:-https://tudominio.com}"
+      TRUST_PROXY: "1"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN}"
+    depends_on: [web]
+    restart: unless-stopped

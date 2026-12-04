@@ -1,0 +1,49 @@
+---
+// Flujo del lote en el ERP (ilustrativo): balanza → ticket → humedad → laboratorio → liquidación → pago y chancado a la vez.
+// Valores de ejemplo; no se usan datos de ningún lote real. Se anima desde main.ts (flowScene).
+const steps = [
+  { k: 'bal', t: 'Balanza', s: 'Peso del camión', icon: 'M4 18h16M7 18V9m10 9V9M5 9h14l-1.5-4h-11z' },
+  { k: 'tic', t: 'Ticket', s: 'Se emite al pesar', icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' },
+  { k: 'hum', t: 'Humedad', s: 'Se mide la muestra', icon: 'M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11z' },
+  { k: 'lab', t: 'Laboratorio', s: 'Leyes químicas y metalúrgicas', icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8' },
+  { k: 'liq', t: 'Liquidación', s: 'Con su comprobante', icon: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6' },
+];
+---
+<div class="flow" data-flow>
+  <div class="flow__head text-mono"><span>Del camión al pago</span><span>Valores de ejemplo</span></div>
+  <div class="flow__body">
+    <div class="flow__rail"><i data-f="fill"></i></div>
+    <div class="flow__lot text-mono" data-f="lot">LOTE · AC0XXXX</div>
+    <div class="flow__lot flow__lot--b text-mono" data-f="lot2">LOTE · AC0XXXX</div>
+    <ol class="flow__steps">
+      {steps.map((s) => (
+        <li class="fs" data-f={s.k}>
+          <div class="fs__node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <b class="fs__t">{s.t}</b>
+          <span class="fs__s text-mono">{s.s}</span>
+          <div class="fs__card text-mono">
+            {s.k === 'bal' && (<><p><i>Bruto</i><b data-f="v-bruto">31 800 kg</b></p><p><i>Tara</i><b>14 250 kg</b></p><p class="hl"><i>Neto</i><b>17 550 kg</b></p></>)}
+            {s.k === 'tic' && (<><div class="tk"><span class="tk__h"></span><span class="tk__l"></span><span class="tk__l tk__l--s"></span><span class="tk__row"><u></u><u></u><u></u><u></u></span><span class="tk__tot">17.55 TMH</span></div><p class="hl"><i>Lote</i><b>AC0XXXX</b></p></>)}
+            {s.k === 'hum' && (<><div class="gauge"><i data-f="gauge"></i></div><p class="hl"><i>Humedad</i><b data-f="v-hum">4.1 %</b></p></>)}
+            {s.k === 'lab' && (<><p><i>Ley química</i><b>Au 14.2 g/t</b></p><p><i>Ley metalúrgica</i><b>Rec. 86 %</b></p><p class="ok">✓ Resultados cargados</p></>)}
+            {s.k === 'liq' && (<><p><i>Liquidación</i><b>Aprobada</b></p><p class="ok">✓ Comprobante adjunto</p></>)}
+          </div>
+        </li>
+      ))}
+      <li class="fs fs--split">
+        <div class="fs__sub" data-f="pag">
+          <div class="fs__node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM3 11h18M7 15h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <b class="fs__t">Pagos</b>
+          <span class="fs__s text-mono">Orden de pago</span>
+          <div class="fs__card text-mono"><p class="ok">✓ Orden generada</p></div>
+        </div>
+        <div class="fs__sub" data-f="cha">
+          <div class="fs__node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></div>
+          <b class="fs__t">Chancado</b>
+          <span class="fs__s text-mono">A la vez</span>
+          <div class="fs__card text-mono"><p class="ok">✓ Lote a planta</p></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>

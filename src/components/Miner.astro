@@ -1,0 +1,120 @@
+---
+// Personaje principal: mitad sólida (Front) / mitad alambre (Back), uniones limpias y simétricas en x=200.
+const id = Astro.props.id ?? 'm';
+const scans = Array.from({ length: 41 }, (_, i) => 76 + i * 11);
+const TORSO = 'M40 520 C40 405 100 352 200 346 C300 352 360 405 360 520 Z';
+const CAP = 'M112 240 C110 150 148 116 200 116 C252 116 290 150 288 240 C268 200 238 184 200 184 C162 184 132 200 112 240 Z';
+const BAND = 'M96 240 C94 122 146 86 200 86 C254 86 306 122 304 240 L292 240 C294 130 248 98 200 98 C152 98 106 130 108 240 Z';
+const SQ = 'M11 3H37A8 8 0 0 1 45 11V37A8 8 0 0 1 37 45H11A8 8 0 0 1 3 37V11A8 8 0 0 1 11 3Z';
+const LL = 'M11 13V33H21';
+const PP = 'M27 33V13H31Q37 13 37 19.5Q37 26 31 26H27';
+---
+<svg class="miner" viewBox="0 0 400 520" aria-hidden="true">
+  <defs>
+    <clipPath id={`${id}L`}><rect x="0" y="0" width="200" height="520" /></clipPath>
+    <clipPath id={`${id}R`}><rect x="200" y="0" width="200" height="520" /></clipPath>
+    <clipPath id={`${id}S`}>
+      <path d={TORSO} />
+      <ellipse cx="200" cy="262" rx="88" ry="96" />
+      <path d={CAP} />
+    </clipPath>
+    <clipPath id={`${id}E`}><rect x="148" y="250" width="44" height="26" rx="13" /></clipPath>
+    <linearGradient id={`${id}sh`} x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".4" />
+    </linearGradient>
+    <linearGradient id={`${id}gl`} x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffb547" stop-opacity=".18" /><stop offset="1" stop-color="#ffb547" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <g class="m-all">
+    <!-- ============ LADO FRONT: sólido ============ -->
+    <g clip-path={`url(#${id}L)`}>
+      <!-- torso + pliegues + sombra -->
+      <path d={TORSO} fill="#c2160a" />
+      <path d="M40 520 C40 470 72 438 124 420 L214 520 Z" fill="#8f1409" opacity=".5" />
+      <path d="M96 392 C120 372 150 360 180 356" fill="none" stroke="#e4382a" stroke-width="2.5" stroke-linecap="round" opacity=".45" />
+      <rect x="0" y="340" width="200" height="180" fill={`url(#${id}sh)`} clip-path={`url(#${id}S)`} />
+      <!-- cuello -->
+      <path d="M168 350 L200 392 L232 350" fill="#f4f1ea" />
+      <path d="M178 352 L200 382 L222 352" fill="#16130f" opacity=".22" />
+      <!-- credencial y cinta -->
+      <path d="M178 352 L188 430" fill="none" stroke="#f4f1ea" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="182" y="428" width="36" height="48" rx="5" fill="#f4f1ea" />
+      <rect x="188" y="436" width="10" height="8" rx="2" fill="#ffb547" />
+      <rect x="188" y="452" width="22" height="3" rx="1.5" fill="#16130f" opacity=".55" />
+      <rect x="188" y="459" width="14" height="3" rx="1.5" fill="#16130f" opacity=".4" />
+      <!-- emblema del pecho -->
+      <path d="M146 440 L124 466 L146 492" fill="none" stroke="#ffb547" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- sombra bajo el rostro -->
+      <path d="M150 338 C170 362 230 362 250 338 L250 354 C230 374 170 374 150 354 Z" fill="#000" opacity=".28" />
+      <!-- cara -->
+      <ellipse cx="200" cy="262" rx="88" ry="96" fill="#16130f" />
+      <path d="M121 236 C112 266 120 314 152 342" fill="none" stroke="#3b342a" stroke-width="2.5" stroke-linecap="round" opacity=".75" />
+      <g class="m-eye">
+        <rect x="148" y="250" width="44" height="26" rx="13" fill="#f4f1ea" />
+        <rect x="166" y="258" width="16" height="3" rx="1.5" fill="#16130f" opacity=".35" />
+        <rect x="166" y="264" width="10" height="3" rx="1.5" fill="#16130f" opacity=".35" />
+        <g clip-path={`url(#${id}E)`}><path class="m-glare" d="M156 250 L165 250 L157 276 L152 276 Z" fill="#fff" opacity=".6" /></g>
+      </g>
+      <!-- gorra -->
+      <path d={CAP} fill="#ea1d0f" />
+      <path d="M112 240 C134 210 164 196 200 196" fill="none" stroke="#c2160a" stroke-width="2.4" opacity=".65" stroke-linecap="round" />
+      <path d="M128 202 C130 156 154 130 192 124" fill="none" stroke="#ff7a63" stroke-width="3.5" stroke-linecap="round" opacity=".4" />
+      <g transform="translate(180 128) scale(.8334)">
+        <path d={SQ} fill="#ea1d0f" stroke="#16130f" stroke-width="2.4" />
+        <path d={LL} fill="none" stroke="#f4f1ea" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={PP} fill="none" stroke="#f4f1ea" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="33" y="34.5" width="7" height="3.6" rx="1" fill="#ffb547" />
+      </g>
+      <!-- auriculares: banda llega justo al borde superior de la almohadilla -->
+      <path d={BAND} fill="#c2160a" />
+      <rect x="86" y="240" width="30" height="66" rx="12" fill="#ffb547" />
+      <circle cx="101" cy="278" r="9" fill="none" stroke="#c98a1b" stroke-width="3" />
+      <circle class="m-led" cx="101" cy="251" r="3.2" fill="#ff3b2f" />
+      <path d="M98 304 C96 340 122 358 158 348" fill="none" stroke="#ffb547" stroke-width="4.5" stroke-linecap="round" />
+      <ellipse cx="161" cy="348" rx="9" ry="6" fill="#16130f" stroke="#ffb547" stroke-width="2.5" />
+    </g>
+
+    <!-- ============ LADO BACK: alambre ============ -->
+    <g clip-path={`url(#${id}R)`}>
+      <rect x="200" y="60" width="200" height="460" fill={`url(#${id}gl)`} clip-path={`url(#${id}S)`} />
+      <g clip-path={`url(#${id}S)`}>
+        {scans.map((y) => <line class="scan" x1="200" x2="372" y1={y} y2={y} stroke="#ffb547" stroke-opacity=".26" stroke-width="1" />)}
+      </g>
+      <g fill="none" stroke="#ffb547" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path class="hoodie__stroke" d={TORSO} />
+        <path class="hoodie__stroke" d="M232 350 L200 392" />
+        <!-- arco inferior del rostro desde la almohadilla hasta el mentón (sin cruzar por la gorra ni el auricular) -->
+        <path class="hoodie__stroke" d="M284.4 296 A88 96 0 0 1 200 358" />
+        <!-- gorra + visera conectada al borde superior de la almohadilla (288,240) -->
+        <path class="hoodie__stroke" d={CAP} />
+        <path class="hoodie__stroke" d="M200 196 C236 196 266 210 288 240" opacity=".55" />
+        <g transform="translate(180 128) scale(.8334)">
+          <path class="hoodie__stroke" d={SQ} stroke-width="2.4" />
+          <path class="hoodie__stroke" d={LL} stroke-width="3.6" />
+          <path class="hoodie__stroke" d={PP} stroke-width="3.6" />
+        </g>
+        <rect class="hoodie__stroke" x="208" y="250" width="44" height="26" rx="13" />
+        <path d="M216 262 H240" stroke-width="2" opacity=".6" />
+        <!-- diadema conectada exactamente al borde superior de la almohadilla (y=240) -->
+        <path class="hoodie__stroke" d="M200 86 C254 86 306 122 304 240" />
+        <path class="hoodie__stroke" d="M200 98 C248 98 294 130 292 240" />
+        <rect class="hoodie__stroke" x="284" y="240" width="30" height="66" rx="12" />
+        <circle class="hoodie__stroke" cx="299" cy="278" r="9" stroke-width="2" />
+        <path class="hoodie__stroke" d="M222 352 L212 428" />
+        <rect class="hoodie__stroke" x="182" y="428" width="36" height="48" rx="5" stroke-width="2" />
+        <path d="M254 440 L276 466 L254 492" stroke-width="5" />
+        <!-- circuitos -->
+        <path class="hoodie__stroke" d="M300 400 H340 V440" stroke-width="1.8" />
+        <path class="hoodie__stroke" d="M262 500 V470 H312 V430" stroke-width="1.8" />
+        <path class="hoodie__stroke" d="M236 400 H262 V380" stroke-width="1.8" />
+      </g>
+      <g fill="#ffb547">
+        <circle class="m-node" cx="340" cy="440" r="3.6" /><circle class="m-node" cx="312" cy="430" r="3.6" style="animation-delay:.7s" /><circle class="m-node" cx="262" cy="380" r="3.6" style="animation-delay:1.4s" />
+      </g>
+      <text x="236" y="418" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb547" opacity=".75">0x4C50</text>
+    </g>
+    <line x1="200" y1="80" x2="200" y2="520" stroke="#f4f1ea" stroke-opacity=".45" stroke-dasharray="3 5" />
+  </g>
+</svg>

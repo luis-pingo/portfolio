@@ -1,0 +1,18 @@
+---
+// Maqueta de sitio web (placeholder). Si pasas `img`, se muestra tu captura real.
+const { v = 0, img = '', label = '', fit = '', bg = '' } = Astro.props;
+const hue = [8, 150, 232, 38][v % 4];
+---
+<div class={`mock mock--${v % 4}`} style={`--hue:${hue};${bg ? `background:${bg};` : ''}`} aria-label={label}>
+  {img ? <img src={img} alt={label} loading="lazy" style={fit ? `object-fit:${fit}` : undefined} /> : (
+    <>
+      <div class="mock__bar"><i></i><i></i><i></i><span></span></div>
+      <div class="mock__body">
+        {v % 4 === 0 && <><div class="mock__h"></div><div class="mock__h mock__h--s"></div><div class="mock__p"></div><div class="mock__p"></div><div class="mock__btn"></div><div class="mock__img"></div></>}
+        {v % 4 === 1 && <><div class="mock__hero"></div><div class="mock__cols"><i></i><i></i><i></i></div></>}
+        {v % 4 === 2 && <><div class="mock__title"></div><div class="mock__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></>}
+        {v % 4 === 3 && <><div class="mock__split"><div><div class="mock__h"></div><div class="mock__p"></div><div class="mock__btn"></div></div><div class="mock__img mock__img--big"></div></div></>}
+      </div>
+    </>
+  )}
+</div>

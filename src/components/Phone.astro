@@ -1,0 +1,8 @@
+---
+// Marco de dispositivo (CSS puro): teléfono por defecto; variant="tablet" para tablet. La captura debe ser de pantalla completa.
+const { img, alt = '', pw = 200, variant = 'phone', ar = '' } = Astro.props;
+const style = `--pw:${pw}px${ar ? `;--ar:${ar}` : ''}`;
+---
+<div class={`phone${variant === 'tablet' ? ' phone--tablet' : ''}`} style={style}>
+  <div class="phone__screen"><img src={img} alt={alt} loading="lazy" /></div>
+</div>

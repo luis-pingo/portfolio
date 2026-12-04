@@ -1,0 +1,49 @@
+---
+// Escena ilustrativa: cómo se crea una orden de compra en el módulo de Compras (necesidad → proveedor y precios → orden emitida).
+// Todo es de ejemplo: productos, proveedor, números y montos inventados. Se anima desde main.ts (purchaseScene).
+const items = [
+  { n: 'Repuesto de bomba', q: 2, p: 480 },
+  { n: 'Guantes de seguridad', q: 20, p: 12.5 },
+  { n: 'Aceite hidráulico', q: 4, p: 95 },
+];
+const money = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sub = items.reduce((a, i) => a + i.q * i.p, 0), igv = sub * 0.18;
+---
+<div class="po" data-po>
+  <div class="po__win">
+    <div class="po__bar"><b>Compras</b><span>Nueva orden de compra</span></div>
+    <div class="po__body">
+      <ol class="po__steps text-mono" data-p="steps">
+        <li data-p="s1" class="is-on">1 · Necesidad</li><li data-p="s2">2 · Proveedor y precios</li><li data-p="s3">3 · Orden emitida</li>
+      </ol>
+      <div class="po__field"><i class="text-mono">Proveedor</i><b data-p="prov">—</b></div>
+      <table class="po__table text-mono">
+        <thead><tr><th>Producto</th><th>Cant.</th><th>P. unit.</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {items.map((it, i) => (
+            <tr data-p={`r${i}`}><td>{it.n}</td><td>{it.q}</td><td data-p={`pu${i}`}>{money(it.p)}</td><td data-p={`st${i}`}>{money(it.q * it.p)}</td></tr>
+          ))}
+        </tbody>
+        <tfoot data-p="tot">
+          <tr><td colspan="3">Subtotal</td><td>{money(sub)}</td></tr>
+          <tr><td colspan="3">IGV 18 %</td><td>{money(igv)}</td></tr>
+          <tr class="po__total"><td colspan="3">Total</td><td>S/ <span data-p="totv">{money(sub + igv)}</span></td></tr>
+        </tfoot>
+      </table>
+      <button class="po__go" data-p="go" type="button" tabindex="-1">Emitir orden de compra</button>
+    </div>
+  </div>
+
+  <div class="po__out">
+    <p class="po__outh text-mono"><span>Órdenes emitidas</span><b data-p="cnt">0</b></p>
+    <p class="po__empty text-mono" data-p="empty">Aún no hay órdenes</p>
+    <div class="po__doc" data-p="doc" aria-hidden="true">
+      <div class="po__doch"><b>ORDEN DE COMPRA</b><span class="text-mono">N.° OC-000123</span></div>
+      <p class="text-mono po__docp">Proveedor de ejemplo S.A.C.</p>
+      {items.map((it) => <div class="po__docl text-mono"><span>{it.n}</span><span>{it.q} × {money(it.p)}</span></div>)}
+      <div class="po__doct text-mono"><span>Total con IGV</span><b>S/ {money(sub + igv)}</b></div>
+      <span class="po__stamp text-mono" data-p="stamp">Emitida</span>
+    </div>
+    <p class="po__note text-mono">Datos de ejemplo</p>
+  </div>
+</div>

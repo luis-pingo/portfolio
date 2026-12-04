@@ -1,0 +1,284 @@
+---
+import { site, u } from '../data/site';
+import Logo from '../components/Logo.astro';
+import Mock from '../components/Mock.astro';
+import Phone from '../components/Phone.astro';
+import Seo from '../components/Seo.astro';
+import { servicios } from '../data/services';
+import Miner from '../components/Miner.astro';
+import FrontScene from '../components/FrontScene.astro';
+import BackScene from '../components/BackScene.astro';
+import '../styles/global.css';
+
+const icons: Record<string, string> = {
+  erp: '<rect x="6" y="6" width="16" height="16" rx="3"/><rect x="26" y="6" width="16" height="16" rx="3"/><rect x="6" y="26" width="16" height="16" rx="3"/><rect class="ac" x="26" y="26" width="16" height="16" rx="3"/>',
+  db: '<ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v24c0 3.3 6.3 6 14 6s14-2.7 14-6V12M10 24c0 3.3 6.3 6 14 6s14-2.7 14-6"/><circle class="ac" cx="33" cy="37" r="2"/>',
+  docker: '<rect x="9" y="19" width="6" height="6"/><rect x="17" y="19" width="6" height="6"/><rect x="25" y="19" width="6" height="6"/><rect class="ac" x="17" y="11" width="6" height="6"/><path d="M5 28h34c0 7-6 11-15 11S5 36 5 28z"/><path d="M39 29c3-1 5-3 5-6"/>',
+  proxy: '<path d="M13 34a8 8 0 0 1-1-15.9A11 11 0 0 1 33 15a9 9 0 0 1 2 19z"/><path class="ac" d="M18 26h14M28 22l4 4-4 4"/>',
+  code: '<path d="M16 14L6 24l10 10M32 14l10 10-10 10"/><path class="ac" d="M27 10l-6 28"/>',
+  cms: '<path d="M24 6l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path class="ac" d="M6 33l18 9 18-9"/>',
+  micro: '<circle class="ac" cx="24" cy="24" r="6"/><circle cx="10" cy="10" r="4"/><circle cx="38" cy="10" r="4"/><circle cx="24" cy="40" r="4"/><path d="M13 13l7 7M35 13l-7 7M24 30v6"/>',
+  test: '<rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38"/><path class="ac" d="M20 24l10 6-10 6z"/>',
+  shield: '<path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><circle class="ac" cx="24" cy="22" r="4"/><path class="ac" d="M24 26v7"/>',
+};
+const rail = ['Hero', 'Front', 'Back', 'Jugador', 'Misiones', 'Contacto'];
+const railIds = ['two-sides', 'the-street', 'the-factory', 'under-the-hood', 'missions', 'both-sides'];
+const scallops = Array.from({ length: 10 });
+// Tono de cada tarjeta: no todo es rojo (ámbar = destacado, oscuro = infraestructura).
+const tones = ['amber', 'red', 'red', 'dark', 'red', 'dark', 'red', 'dark', 'amber'];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-96.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={u('/apple-touch-icon.png')} />
+    <Seo title={`${site.fullName} · ${site.name} — Ingeniero de sistemas y diseño web`} description={site.description} path={u('/')} />
+    <script is:inline>if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);try{if(sessionStorage.getItem('veil-next')){document.documentElement.classList.add('veil-in');sessionStorage.removeItem('veil-next')}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="is-loading">
+    <div class="loader" data-loader>
+      <svg class="loader__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="lm lm--r" d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z" />
+        <path class="lm lm--k" d="M15 13V33H25" />
+        <path class="lm lm--p" d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28" />
+      </svg>
+      <span class="loader__label text-mono">{site.name} — {site.location}</span>
+      <div class="loader__count"><span data-count>0</span><i>%</i></div>
+    </div>
+    <div class="veil" data-veil aria-hidden="true">
+      <svg class="veil__mark" viewBox="0 0 48 48"><path d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z" /><path d="M15 13V33H25" /><path d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28" /></svg>
+    </div>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label text-mono"></span></span><span class="cursor__dot"></span></div>
+    <div class="progress" data-progress></div>
+
+    <header class="site-header" data-header="hero">
+      <a class="brand" href="#two-sides" aria-label={site.name}><Logo /></a>
+      <div class="head-right">
+        <nav class="text-mono">{site.nav.map(([l, h], i) => <a href={h} class={i === 0 ? 'is-active' : ''}>{l}</a>)}</nav>
+        <span class="head-clock text-mono"><span class="pulse" data-pulse></span>{site.location} <span data-clock data-tz={site.timezone}>--:--</span></span>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob-nav" data-nav-toggle><i></i><i></i><i></i></button>
+      </div>
+    </header>
+    <div class="nav-drawer" id="mob-nav" data-nav-drawer aria-hidden="true">
+      <nav class="nav-drawer__links" aria-label="Menú móvil">
+        {[...site.nav, ['Servicios', u('/servicios/')]].map(([l, h], i) => (
+          <a href={h} class={i === 0 ? 'is-active' : ''} style={`--i:${i}`}><span class="text-mono">{String(i + 1).padStart(2, '0')}</span><b>{l}</b></a>
+        ))}
+      </nav>
+      <div class="nav-drawer__foot text-mono">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.links.map(([l, h]) => <a href={h} target="_blank" rel="noopener noreferrer">{l}</a>)}
+      </div>
+    </div>
+
+    <ol class="rail text-mono" data-rail aria-label="Capítulos">{rail.map((r, i) => <li data-rail-item><a href={`#${railIds[i]}`}><b class="rail__label">{r}</b><span>{String(i + 1).padStart(2, '0')}</span><i></i></a></li>)}</ol>
+    <a class="skip text-mono" href="#both-sides" aria-label="Saltar la historia"><span class="skip__txt">Saltar la historia</span> <svg viewBox="0 0 10 16" width="8"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+
+    <div id="smooth-wrapper"><div id="smooth-content">
+    <main>
+      <!-- 01 HERO -->
+      <section id="two-sides" class="split" data-split data-split-pin="3" data-chapter="0" data-header="hero">
+        <div class="split__stage">
+          <div class="half half--front" data-half="front"><FrontScene />
+            <h2 class="half__title half__title--l" data-t="a">Toda <em>empresa</em></h2>
+            <h2 class="half__title half__title--l half__title--alt" data-t="b">Se <em>cuidan</em></h2>
+          </div>
+          <div class="half half--back" data-half="back"><BackScene />
+            <h2 class="half__title half__title--r" data-t="a">tiene dos <b>caras…</b></h2>
+            <h2 class="half__title half__title--r half__title--alt" data-t="b">los dos <b>lados.</b></h2>
+          </div>
+
+          <div class="hero" data-hero>
+            <h2 class="hero__title">La mayoría <b>elige un lado.</b></h2>
+          </div>
+          <div class="hero-fg">
+            <div class="hero__stage"><Miner id="hero" /></div>
+            <p class="hero__name" data-name><span data-name-text>{site.name} · Diseño web · {site.location}</span></p>
+          </div>
+
+          <div class="banner" data-banner><div data-banner-inner class="vs"><span class="vs__l">Front</span><span class="vs__hex">vs</span><span class="vs__r">Back</span></div></div>
+          <a class="pill pill--red hint" data-split-hint href="#the-street">Desliza hacia abajo <span class="drop">↓</span></a>
+          <p class="caption text-mono" data-cap="open"><span class="caption__line"><span>Diseño web · ERP · Odoo</span></span></p>
+          <p class="caption caption--c text-mono" data-cap="pick"><span class="caption__line"><span>Elige tu lado</span></span></p>
+          <p class="caption caption--c text-mono" data-cap="hood"><span class="caption__line"><span>Los dos lados, bien cuidados</span></span></p>
+          <a class="pill pill--red cta-split" data-split-cta href="#both-sides">Empezar un proyecto →</a>
+        </div>
+      </section>
+
+      <!-- 02 STREET -->
+      <section id="the-street" class="strip street" data-strip data-chapter="1" data-header="light">
+        <div class="far far--b" data-par=".18" aria-hidden="true"></div>
+        <div class="far" data-par=".3" aria-hidden="true"></div>
+        <div class="sun" data-par=".06"></div>
+        <div class="cloud" data-par=".14"></div><div class="cloud cloud--b" data-par=".14"></div><div class="cloud cloud--c" data-par=".14"></div>
+        <header class="strip__head">
+          <p class="eyebrow text-mono"><b>02</b> Front · La calle</p>
+          <h2 class="title">El front es<br/>lo que la <em>gente ve.</em></h2>
+          <p class="eyebrow eyebrow--line text-mono">Desliza de lado</p>
+        </header>
+        <div class="strip__viewport"><div class="strip__track" data-track>
+          {site.projects.map((p, i) => (
+            <>
+              <a class={`shop shop--${p.theme}`} href={p.slug ? u(`/work/${p.slug}`) : '#'} data-card>
+                <div class="shop__top"><i></i><i></i><i></i></div>
+                <div class="shop__sign"><span class="text-mono">{String(i + 1).padStart(2, '0')}</span><b class={p.title.length > 16 ? 'is-long' : ''}>{p.title}</b></div>
+                <div class="shop__awning">{scallops.map((_, k) => <i class={k % 2 ? 'is-b' : 'is-a'}></i>)}</div>
+                <div class="shop__window">{p.phone ? <div class="win-phones"><Phone img={p.img2 ?? p.img} alt={p.title} pw={78} /><Phone img={p.img} alt={p.title} pw={86} /></div> : <Mock v={i} img={p.img} label={p.title} fit={p.fit} bg={p.bg} />}</div>
+                <div class="shop__door"><i></i></div>
+                <p class="shop__meta text-mono">{p.tag} · {p.year}</p>
+              </a>
+              <div class="lamp" aria-hidden="true"><b class="bgb" style={`--bh:${[170, 240, 130, 210][i % 4]}px;--bw:${[120, 150, 100, 140][i % 4]}px`}></b><s></s><i></i></div>
+            </>
+          ))}
+          <div class="endsign"><p class="text-mono">{String(site.projects.length).padStart(2, '0')} trabajos</p><a class="endsign__arrow" href={u('/work')}>Todos los proyectos <svg viewBox="0 0 10 16" width="11" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><i class="endsign__post"></i></div>
+        </div></div>
+        <div class="road"></div>
+      </section>
+
+      <!-- 03 FACTORY -->
+      <section id="the-factory" class="strip factory" data-strip data-night data-chapter="2" data-header="night">
+        <header class="strip__head">
+          <p class="eyebrow text-mono"><b class="amber">03</b> Back · La arquitectura</p>
+          <h2 class="title">Detrás de la calle,<br/>la <em class="amber">arquitectura.</em></h2>
+          <p class="lead">Lo que hace funcionar las webs y los sistemas: backend, datos, contenedores y seguridad. Toma una pieza de la cinta.</p>
+          <p class="eyebrow eyebrow--line text-mono">Desliza de lado</p>
+        </header>
+        <div class="fbg" data-par=".28" aria-hidden="true"></div>
+        <div class="pillars" data-par=".6" aria-hidden="true"><i style="left:85vw"></i><i style="left:195vw"></i></div>
+        <div class="machinery" data-par=".28" aria-hidden="true">
+          {[0, 720, 1440, 2160].map((x) => (
+            <div class="machinery__bay" style={`left:${x}px`}>
+              <svg class="gear gear--1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#222834" stroke-width="13" stroke-dasharray="11 10" /><circle cx="50" cy="50" r="33" fill="#222834" /><circle cx="50" cy="50" r="10" fill="#12161e" /><circle cx="50" cy="50" r="4" fill="#8d96a6" /></svg>
+              <svg class="gear gear--2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#262d3a" stroke-width="14" stroke-dasharray="11 10" /><circle cx="50" cy="50" r="33" fill="#262d3a" /><circle cx="50" cy="50" r="10" fill="#12161e" /><circle cx="50" cy="50" r="4" fill="#ffb547" /></svg>
+              <svg class="gear gear--3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#222834" stroke-width="13" stroke-dasharray="11 10" /><circle cx="50" cy="50" r="33" fill="#222834" /><circle cx="50" cy="50" r="10" fill="#12161e" /><circle cx="50" cy="50" r="4" fill="#8d96a6" /></svg>
+              <svg class="gear gear--4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#262d3a" stroke-width="14" stroke-dasharray="11 10" /><circle cx="50" cy="50" r="33" fill="#262d3a" /><circle cx="50" cy="50" r="10" fill="#12161e" /><circle cx="50" cy="50" r="4" fill="#8d96a6" /></svg>
+            </div>
+          ))}
+        </div>
+        <div class="belt-wrap">
+          <div class="press" data-press aria-hidden="true">
+            <i class="press__beam"></i><i class="press__hang"></i>
+            <div class="press__rod" data-press-rod></div>
+            <div class="press__plate" data-press-plate></div>
+            <div class="press__body"><i></i><i class="r"></i><i></i></div>
+          </div>
+          <div class="belt"><span class="belt__count text-mono"><b class="amber" data-shipped>00</b> / {String(site.stack.length).padStart(2, '0')} piezas abiertas</span></div>
+          <div class="strip__viewport"><div class="strip__track" data-track>
+          {site.stack.map((s, i) => (
+            <a class="crate" href="#" data-crate data-tone={tones[i]}>
+              <div class="crate__box">
+                <span class="crate__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15 7 24l10 9M31 15l10 9-10 9M27 11l-6 26" /></svg></span>
+                <b>{s.t}</b>
+              </div>
+              <div class="crate__card">
+                <i class="crate__stripe"></i>
+                <p class="crate__by text-mono">{site.name} /</p>
+                <span class="crate__stamp text-mono">{tones[i] === 'amber' ? '★ Destacado' : 'En producción'}</span>
+                <h3>{s.t}</h3>
+                <p class="crate__long">{s.long}</p>
+                <p class="crate__foot text-mono"><span>{String(i + 1).padStart(2, '0')}</span><span>{s.tag}</span></p>
+              </div>
+            </a>
+          ))}
+          <div class="endcap">
+            <p class="endcap__n text-mono">{String(site.stack.length).padStart(2, '0')} piezas · en producción</p>
+            <a class="signboard" href={`mailto:${site.email}`}><b>Hablemos</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <ul class="socials text-mono">{site.links.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener noreferrer">{l} ↗</a></li>)}</ul>
+            <svg class="arm" viewBox="0 0 260 300" aria-hidden="true">
+              <rect class="base" x="14" y="252" width="120" height="44" rx="8" />
+              <g class="arm__a"><rect x="34" y="176" width="150" height="26" rx="13" /><circle cx="48" cy="189" r="16" />
+                <g><rect x="158" y="62" width="26" height="140" rx="13" transform="rotate(-16 171 196)" /><circle class="j" cx="176" cy="76" r="14" /></g>
+              </g>
+            </svg>
+          </div>
+        </div></div></div>
+      </section>
+
+      <!-- 04 PLAYER -->
+      <section id="under-the-hood" class="player" data-night data-chapter="3" data-header="night">
+        <header class="player__head">
+          <p class="eyebrow text-mono"><b class="amber">04</b> Jugador 1</p>
+          <h2 class="title">¿Quién está <em class="amber">detrás?</em></h2>
+        </header>
+        <div class="player__screen">
+        <div class="player__stage">
+          <div class="player__art">
+            <div class="player__light" data-player-light></div>
+            <Miner id="p" />
+            <div class="player__base"></div>
+          </div>
+          <article class="card-player">
+            <div class="card-player__row text-mono"><span>Jugador 1</span><span class="avail"><i></i>Disponible para trabajar</span></div>
+            <h2>{site.name}</h2>
+            <p class="role text-mono">{site.role} · {site.location}</p>
+            <p class="lead2">{site.bio[0]}</p>
+            <p>{site.bio[1]}</p>
+            <p>{site.bio[2]}</p>
+            <dl class="stats">{site.stats.map(([v, l]) => <div><dd class="text-mono">{l}</dd><dt data-count-up>{v}</dt></div>)}</dl>
+            <div class="balance text-mono"><span>Front</span><span class="balance__bar"><i data-balance></i></span><span>Back</span></div>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <!-- 05 MISSIONS -->
+      <section id="missions" class="missions" data-chapter="4" data-header="hero">
+        <div class="missions__l">
+          <p class="eyebrow text-mono"><b>05</b> Misiones</p>
+          <h2 class="title title--l">Elige tu <em>misión.</em></h2>
+          <p class="lead">Cinco tipos de trabajo. Elige uno y el correo se abre ya redactado.</p>
+          <ul class="board__list">{site.missions.map((m, i) => <li><button data-board-item aria-pressed={i === 0}><span class="text-mono">{String(i + 1).padStart(2, '0')}</span>{m.title}</button></li>)}</ul>
+        </div>
+        <div class="missions__r" data-night>
+          {site.missions.map((m, i) => (
+            <div data-board-panel hidden={i !== 0}>
+              <p class="sel text-mono"><span class="hex">{String(i + 1).padStart(2, '0')}</span>Misión elegida</p>
+              <h3 class={Math.max(...m.title.split(" ").map((w: string) => w.length)) > 11 ? "is-longword" : ""}>{m.title}</h3>
+              <p class="lead">{m.text}</p>
+              <p class="mini text-mono">— Tecnologías</p>
+              <ul class="chips text-mono">{m.chips.map((c) => <li>{c}</li>)}</ul>
+              <p class="mini text-mono">— Trabajos hechos con esto</p>
+              <div class="thumbs">{m.projects.map((slug) => site.projects.find((x) => x.slug === slug)).filter(Boolean).map((p: any) => (
+                <a class="thumb" href={u(`/work/${p.slug}`)} data-card>
+                  <figure class={p.phone ? 'is-phone' : ''}>{p.phone ? <div class="win-phones win-phones--thumb"><Phone img={p.img2 ?? p.img} alt={p.title} pw={56} /><Phone img={p.img} alt={p.title} pw={62} /></div> : p.img ? <img src={p.img} alt={p.title} loading="lazy" style={p.fit ? `object-fit:${p.fit};background:${p.bg ?? 'transparent'}` : undefined} /> : <Mock v={site.projects.indexOf(p)} label={p.title} />}<figcaption class="text-mono">{p.title}</figcaption></figure>
+                </a>
+              ))}</div>
+              <a class="pill pill--red" href={`mailto:${site.email}?subject=${encodeURIComponent('Consulta: ' + m.title)}&body=${encodeURIComponent('Hola, me interesa: ' + m.title + '.\n\nMi proyecto:\n')}`} data-mission={m.key}>Elegir esta misión →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 06 CIERRE -->
+      <section id="both-sides" class="closing" data-chapter="5" data-header="hero">
+        <div class="closing__scene">
+          <div class="closing__core" aria-hidden="true"></div>
+          <div class="closing__l"><h2 class="closing__t closing__t--l"><span>Hablemos de</span></h2><div class="sunbig"></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i></div><a class="pill pill--red" href={u('/contact')}>Empezar proyecto →</a></div>
+          <div class="closing__r"><h2 class="closing__t closing__t--r"><span>tu <b>proyecto.</b></span></h2><span class="stars"></span><svg class="emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z" /><path d="M15 13V33H25" /><path d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28" /></svg><div class="smoke"><i></i><i></i><i></i></div><div class="stacks"><i></i><i></i></div><div class="saw"></div><span class="chip-mail text-mono">{site.email}</span></div>
+          <div class="closing__vs vs"><span class="vs__l">Front</span><span class="vs__hex">+</span><span class="vs__r">Back</span></div>
+          <div class="closing__miner"><Miner id="c" /></div>
+        </div>
+        <footer class="site-footer">
+          <div class="foot-grid">
+            <div class="foot-logo"><Logo size="lg" /></div>
+            <div class="foot-mail"><p class="text-mono">Contacto</p><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            <ul class="foot-links text-mono">{site.links.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener noreferrer">{l}.</a></li>)}</ul>
+        <ul class="foot-links foot-links--sv text-mono" aria-label="Servicios">{servicios.map((s) => <li><a href={u(`/servicios/${s.slug}/`)}>{s.corto}.</a></li>)}</ul>
+          </div>
+          <div class="foot-base text-mono"><span>© {new Date().getFullYear()} {site.fullName}</span><span>{site.role}</span><a href="#" data-to-top>Volver arriba ↑</a></div>
+        </footer>
+      </section>
+    </main>
+    </div></div>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

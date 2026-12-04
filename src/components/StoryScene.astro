@@ -1,0 +1,87 @@
+---
+// Escena ilustrativa en tres actos: pruebas (humedad, química, metalurgia) → liquidador negocia con el minero y emite el ticket → pago.
+// Todo es de ejemplo: ningún dato ni persona real. Se anima desde main.ts (storyScene).
+---
+<div class="story" data-story>
+  <svg viewBox="0 0 1000 440" role="img" aria-label="Simulación: pruebas de laboratorio, negociación entre liquidador y minero, emisión del ticket y envío del pago">
+    <defs>
+      <clipPath id="story-flask"><path d="M160 104h20v30l24 46a9 9 0 0 1-8 13h-52a9 9 0 0 1-8-13l24-46z" /></clipPath>
+    </defs>
+
+    <!-- paneles -->
+    <g fill="#151a22" stroke="#2b3341" stroke-width="2">
+      <rect x="20" y="44" width="300" height="372" rx="14" />
+      <rect x="350" y="44" width="320" height="372" rx="14" />
+      <rect x="700" y="44" width="280" height="372" rx="14" />
+    </g>
+    <g class="story__h"><text x="36" y="32">1 · PRUEBAS</text><text x="366" y="32">2 · LIQUIDACIÓN</text><text x="716" y="32">3 · PAGO</text></g>
+
+    <!-- ===== 1 · PRUEBAS ===== -->
+    <!-- humedad -->
+    <g data-s="hum">
+      <ellipse cx="80" cy="196" rx="38" ry="10" fill="#8d96a6" />
+      <path d="M52 194q28-26 56 0z" fill="#4a4036" />
+      <g stroke="#8ed0ff" stroke-width="2.5" fill="none" stroke-linecap="round" data-s="vap"><path d="M64 160q-6-10 0-18" /><path d="M80 156q-6-10 0-18" /><path d="M96 160q-6-10 0-18" /></g>
+      <text x="80" y="226" class="story__l">Humedad</text>
+    </g>
+    <!-- química -->
+    <g data-s="qui">
+      <path d="M160 104h20v30l24 46a9 9 0 0 1-8 13h-52a9 9 0 0 1-8-13l24-46z" fill="#1c222c" stroke="#8d96a6" stroke-width="3" />
+      <g clip-path="url(#story-flask)"><rect data-s="liq" x="140" y="196" width="60" height="70" fill="#ffb547" /></g>
+      <g fill="#ffe2a6" data-s="bub"><circle cx="164" cy="186" r="3" /><circle cx="176" cy="180" r="2.5" /><circle cx="170" cy="190" r="2" /></g>
+      <text x="170" y="226" class="story__l">Química</text>
+    </g>
+    <!-- metalurgia -->
+    <g data-s="met">
+      <ellipse data-s="glow" cx="262" cy="164" rx="34" ry="22" fill="#ff7a1a" opacity="0" />
+      <path d="M238 150h48l-8 42h-32z" fill="#3a3f49" stroke="#8d96a6" stroke-width="2" />
+      <path d="M244 150q18 -10 36 0" fill="#ff9a3c" data-s="melt" opacity="0" />
+      <text x="262" y="226" class="story__l">Metalurgia</text>
+    </g>
+    <!-- resultados -->
+    <g class="story__chips">
+      <g data-s="c1" opacity="0"><rect x="40" y="254" width="260" height="34" rx="8" fill="#1c222c" /><text x="54" y="276">✓ Humedad</text><text x="286" y="276" text-anchor="end" class="story__v">4.1 %</text></g>
+      <g data-s="c2" opacity="0"><rect x="40" y="296" width="260" height="34" rx="8" fill="#1c222c" /><text x="54" y="318">✓ Ley química</text><text x="286" y="318" text-anchor="end" class="story__v">Au 14.2 g/t</text></g>
+      <g data-s="c3" opacity="0"><rect x="40" y="338" width="260" height="34" rx="8" fill="#1c222c" /><text x="54" y="360">✓ Ley metalúrgica</text><text x="286" y="360" text-anchor="end" class="story__v">Rec. 86 %</text></g>
+    </g>
+
+    <!-- ===== 2 · LIQUIDACIÓN ===== -->
+    <rect x="370" y="352" width="284" height="10" rx="3" fill="#3d4658" />
+    <rect x="384" y="362" width="8" height="40" fill="#2b3341" /><rect x="632" y="362" width="8" height="40" fill="#2b3341" />
+    <!-- liquidador -->
+    <g>
+      <circle cx="420" cy="258" r="17" fill="#e8c9a8" />
+      <path d="M402 258a18 18 0 0 1 36 0z" fill="#16130f" />
+      <rect x="400" y="278" width="40" height="50" rx="10" fill="#ea1d0f" />
+    </g>
+    <!-- laptop -->
+    <rect x="446" y="316" width="64" height="36" rx="4" fill="#0d1016" stroke="#3d4658" stroke-width="2" /><rect x="438" y="350" width="80" height="5" rx="2" fill="#3d4658" />
+    <rect x="452" y="322" width="52" height="24" rx="2" fill="#f4f1ea" /><rect x="456" y="327" width="26" height="3" fill="#4e7d38" /><rect x="456" y="334" width="36" height="3" fill="#cfc7b6" />
+    <!-- minero -->
+    <g>
+      <circle cx="590" cy="258" r="17" fill="#d9b48f" />
+      <path d="M570 256a20 20 0 0 1 40 0z" fill="#ffb547" /><rect x="566" y="254" width="48" height="5" rx="2" fill="#e09a2e" />
+      <rect x="570" y="278" width="40" height="74" rx="10" fill="#4e7d38" />
+    </g>
+    <!-- globos de diálogo -->
+    <g data-s="b1" opacity="0"><rect x="380" y="92" width="170" height="52" rx="10" fill="#f4f1ea" /><path d="M404 144l10 14 10-14z" fill="#f4f1ea" /><text x="392" y="113" class="story__b">Ley Au 14.2 g/t</text><text x="392" y="130" class="story__b story__b--s">Humedad 4.1 %</text></g>
+    <g data-s="b2" opacity="0"><rect x="508" y="150" width="150" height="46" rx="10" fill="#ffd98a" /><path d="M584 196l8 14 10-14z" fill="#ffd98a" /><text x="520" y="178" class="story__b">¿Cuánto me pagan?</text></g>
+    <g data-s="b3" opacity="0"><rect x="380" y="92" width="170" height="52" rx="10" fill="#f4f1ea" /><path d="M404 144l10 14 10-14z" fill="#f4f1ea" /><text x="392" y="123" class="story__b">Liquidación lista ✓</text></g>
+    <!-- ticket -->
+    <g data-s="tk" opacity="0">
+      <rect x="0" y="0" width="46" height="62" rx="3" fill="#f4f1ea" />
+      <rect x="6" y="7" width="26" height="5" fill="#16130f" /><rect x="6" y="17" width="34" height="3" fill="#cfc7b6" /><rect x="6" y="24" width="28" height="3" fill="#cfc7b6" /><rect x="6" y="31" width="34" height="3" fill="#cfc7b6" />
+      <text x="40" y="54" text-anchor="end" class="story__tk">TICKET</text>
+    </g>
+
+    <!-- ===== 3 · PAGO ===== -->
+    <g data-s="coins" fill="#ffb547" stroke="#e09a2e" stroke-width="2">
+      <circle data-s="co" cx="520" cy="322" r="9" opacity="0" /><circle data-s="co" cx="520" cy="322" r="9" opacity="0" /><circle data-s="co" cx="520" cy="322" r="9" opacity="0" />
+    </g>
+    <rect x="780" y="110" width="120" height="250" rx="22" fill="#0b0a08" stroke="#3d4658" stroke-width="3" />
+    <rect x="788" y="124" width="104" height="222" rx="14" fill="#f4f1ea" />
+    <rect x="788" y="124" width="104" height="26" rx="14" fill="#4e7d38" /><text x="840" y="141" text-anchor="middle" class="story__p story__p--w">Pagos</text>
+    <text data-s="pwait" x="840" y="206" text-anchor="middle" class="story__p">Esperando pago…</text>
+    <g data-s="pok" opacity="0"><circle cx="840" cy="208" r="26" fill="#6fae4e" /><path d="M827 208l10 10 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="840" y="258" text-anchor="middle" class="story__p story__p--ok">Pago recibido</text></g>
+  </svg>
+</div>

@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shop from '../../components/Shop.astro';
+import { site, u } from '../../data/site';
+import { servicios } from '../../data/services';
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as any;
+const base = (Astro.site ?? new URL('http://localhost:4321')).toString().replace(/\/$/, '');
+const casos = s.casos.map((slug: string) => site.projects.find((p: any) => p.slug === slug)).filter(Boolean);
+const otros = servicios.filter((x) => x.slug !== s.slug);
+const persona = { '@type': 'Person', name: site.fullName, url: base + u('/') };
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.corto, description: s.metaDesc, areaServed: { '@type': 'Country', name: 'Perú' }, provider: persona, url: `${base}${u(`/servicios/${s.slug}/`)}` },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: base + u('/') },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: base + u('/servicios/') },
+    { '@type': 'ListItem', position: 3, name: s.corto, item: `${base}${u(`/servicios/${s.slug}/`)}` },
+  ] },
+];
+---
+<Base title={s.metaTitle} description={s.metaDesc} ld={ld}>
+  <section class="sv-hero" data-night data-chapter="1" data-header="night">
+    <nav class="sv-crumbs text-mono" aria-label="Ruta"><a href={u('/')}>Inicio</a> / <a href={u('/servicios/')}>Servicios</a> / <span>{s.corto}</span></nav>
+    <p class="eyebrow text-mono"><b class="amber">Servicio</b> · Freelance · Perú</p>
+    <h1 class="sv-h1">{s.h1}</h1>
+    <div class="sv-intro">{s.intro.map((t: string) => <p>{t}</p>)}</div>
+    <div class="sv-cta">
+      <a class="pill pill--red" href={u(`/contact?mision=${s.mission}`)}>Cotizar este proyecto →</a>
+      <a class="sv-link text-mono" href="#sv-casos">Ver trabajos relacionados ↓</a>
+    </div>
+  </section>
+
+  <section class="sv-sec" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono"><b>01</b> Qué incluye</p>
+    <h2 class="sv-h2">Lo que se desarrolla y se entrega</h2>
+    <div class="sv-grid">
+      {s.incluye.map(([t, d]: string[], i: number) => (
+        <article class="sv-card" data-reveal><span class="sv-card__n text-mono">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sv-sec sv-sec--dark" data-night data-chapter="1" data-header="night">
+    <p class="eyebrow text-mono"><b class="amber">02</b> Cómo se trabaja</p>
+    <h2 class="sv-h2">Del primer mensaje a la puesta en marcha</h2>
+    <ol class="sv-steps">
+      {s.pasos.map(([t, d]: string[], i: number) => (
+        <li data-reveal><span class="sv-steps__n text-mono">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="sv-sec" id="sv-casos" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono"><b>03</b> Trabajos relacionados</p>
+    <h2 class="sv-h2">Hecho de verdad, no en teoría</h2>
+    <div class="sv-casos">
+      {casos.map((p: any) => (
+        <div class="sv-caso"><Shop p={p} i={site.projects.indexOf(p)} /></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sv-sec sv-faq" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono"><b>04</b> Preguntas frecuentes</p>
+    <h2 class="sv-h2">Antes de escribir</h2>
+    <div class="sv-faq__list">
+      {s.faq.map(([q, a]: string[]) => (
+        <details data-reveal><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section class="cs-next" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono">¿Tienes un proyecto en mente?</p>
+    <a class="cs-next__t" href={u(`/contact?mision=${s.mission}`)}>Cuéntalo y <em>se cotiza.</em> →</a>
+    <a class="pill pill--red" href={u(`/contact?mision=${s.mission}`)}>Pedir cotización</a>
+    <p class="sv-otros text-mono">Otros servicios: {otros.map((o, i) => <><a href={u(`/servicios/${o.slug}/`)}>{o.corto}</a>{i < otros.length - 1 ? ' · ' : ''}</>)}</p>
+  </section>
+</Base>

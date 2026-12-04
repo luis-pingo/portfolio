@@ -1,0 +1,13 @@
+---
+// Logo original: monograma LP (la base de la L se une al tallo de la P) en una insignia roja, con un cursor ámbar parpadeante, como en una terminal.
+const { size = 'md' } = Astro.props;
+---
+<span class={`logo logo--${size}`}>
+  <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+    <path class="logo__bg" d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z" />
+    <path class="logo__l" d="M15 13V33H25" />
+    <path class="logo__p" d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28" />
+    <rect class="logo__cur" x="33" y="34.5" width="7" height="3.6" rx="1" />
+  </svg>
+  <span class="logo__word"><b>LUIS</b><i>PINGO</i></span>
+</span>

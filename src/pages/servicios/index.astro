@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, u } from '../../data/site';
+import { servicios } from '../../data/services';
+const base = (Astro.site ?? new URL('http://localhost:4321')).toString().replace(/\/$/, '');
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Servicios de Luis Pingo', url: `${base}${u('/servicios/')}`, hasPart: servicios.map((s) => ({ '@type': 'Service', name: s.h1, url: `${base}${u(`/servicios/${s.slug}/`)}` })) },
+];
+---
+<Base title={`Servicios: diseño web, ERP Odoo e inventario TI | ${site.name}`} description="Servicios freelance de Luis Pingo en Perú: diseño y desarrollo de páginas web, ERP Odoo a medida para minería e inventario de activos TI. Cotiza tu proyecto." ld={ld}>
+  <section class="sv-hero" data-night data-chapter="1" data-header="night">
+    <nav class="sv-crumbs text-mono" aria-label="Ruta"><a href={u('/')}>Inicio</a> / <span>Servicios</span></nav>
+    <p class="eyebrow text-mono"><b class="amber">Servicios</b> · Freelance · Perú</p>
+    <h1 class="sv-h1">Qué se puede construir juntos</h1>
+    <div class="sv-intro"><p>Tres servicios, todos con trabajos reales detrás: páginas web, ERP con Odoo a medida y control de activos de TI. Cada uno incluye el servidor donde corre.</p></div>
+  </section>
+  <section class="sv-sec" data-chapter="1" data-header="light">
+    <div class="sv-grid sv-grid--hub">
+      {servicios.map((s, i) => (
+        <a class="sv-card sv-card--link" href={u(`/servicios/${s.slug}/`)} data-card data-reveal>
+          <span class="sv-card__n text-mono">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.corto}</h3>
+          <p>{s.intro[0]}</p>
+          <span class="sv-card__go text-mono">Ver el servicio →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="cs-next" data-chapter="1" data-header="light">
+    <p class="eyebrow text-mono">¿No sabes por dónde empezar?</p>
+    <a class="cs-next__t" href={u('/contact')}>Cuéntame tu idea y <em>se cotiza.</em> →</a>
+    <a class="pill pill--red" href={u('/contact')}>Escribir un mensaje</a>
+  </section>
+</Base>

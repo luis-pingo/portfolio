@@ -1,0 +1,64 @@
+---
+// Escena ilustrativa del Generador de Oficios: subir resoluciones → lectura y extracción → revisión → generar → oficios en la carpeta de salidas.
+// Datos de ejemplo (expedientes con marcador, sin nombres de personas). Se anima desde main.ts (docsScene).
+const files = [
+  { n: 'Resolución 1.docx', e: '001-2026' },
+  { n: 'Resolución 2.pdf', e: '002-2026' },
+  { n: 'Resolución 3.docx', e: '003-2026' },
+];
+const fields = [
+  ['Tipo', 'Queja'],
+  ['Expediente', '001-2026'],
+  ['Involucrados', ''],
+  ['Resolución N.°', '000'],
+  ['Fecha', '00/00/2026'],
+];
+---
+<div class="docs" data-docs>
+  <div class="docs__tool">
+    <div class="docs__bar"><b>Generador de Oficios</b><span>Resolución de «Firme y Consentida» a partir de la resolución de fondo</span></div>
+    <div class="docs__body">
+      <p class="docs__step text-mono" data-d="step">1 · Selecciona las resoluciones</p>
+      <div class="docs__radios text-mono"><span data-d="r1" class="is-on">Consentir (firme y consentida)</span><span>Conceder apelación</span></div>
+
+      <div class="docs__drop" data-d="drop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        <b>Arrastra uno o varios documentos aquí</b>
+        <small class="text-mono">.docx o .pdf</small>
+        <div class="docs__files">
+          {files.map((f, i) => <span class="docs__chip text-mono" data-d={`f${i + 1}`}>{f.n}</span>)}
+        </div>
+      </div>
+
+      <div class="docs__read" data-d="read">
+        <div class="docs__progress"><i data-d="bar"></i></div>
+        <span class="text-mono" data-d="rt">Leyendo documentos…</span>
+      </div>
+
+      <ul class="docs__fields text-mono" data-d="fields">
+        {fields.map(([k, v], i) => (
+          <li data-d={`fl${i}`}><i>{k}</i>{v ? <b>{v}</b> : <b class="redact"><u></u></b>}<em>{i === 1 ? '✎ revisado' : 'detectado'}</em></li>
+        ))}
+      </ul>
+
+      <button class="docs__go" data-d="go" type="button" tabindex="-1">Generar oficios</button>
+    </div>
+  </div>
+
+  <div class="docs__out">
+    <div class="docs__outh text-mono"><span>Carpeta de salidas</span><b data-d="cnt">0</b></div>
+    <ul class="docs__list" data-d="list">
+      {files.map((f, i) => (
+        <li class="docs__file" data-d={`o${i + 1}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#2b5797" /><path d="M8 8l1.6 8 2.4-6 2.4 6L16 8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" /></svg>
+          <span><b>Oficio · Exp. {f.e}.docx</b><i class="text-mono">Consentir · listo</i></span>
+          <em>✓</em>
+        </li>
+      ))}
+    </ul>
+    <div class="docs__paper" data-d="paper" aria-hidden="true">
+      <span class="p-h"></span><span class="p-l"></span><span class="p-l p-l--s"></span><span class="p-l"></span><span class="p-l p-l--s"></span><span class="p-sig"></span>
+    </div>
+    <p class="docs__note text-mono">Funciona en el equipo, sin internet</p>
+  </div>
+</div>
